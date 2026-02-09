@@ -21,8 +21,9 @@ A professional G-code generator for 24-well plate bioprinting applications with 
 
 ### Technical
 - ✅ Universal macOS binary (Intel x86_64 + Apple Silicon ARM64)
+- ✅ Windows executable (.exe) support
 - ✅ All dependencies bundled (no Python installation required)
-- ✅ Portable - runs on any Mac without setup
+- ✅ Portable - runs on any Mac or Windows PC without setup
 
 ## Installation
 
@@ -40,17 +41,36 @@ A professional G-code generator for 24-well plate bioprinting applications with 
 
 #### Build Instructions
 
-**Universal Binary (Intel + Apple Silicon):**
+**macOS - Universal Binary (Intel + Apple Silicon):**
 ```bash
 ./build_universal.sh
 ```
 
-**ARM64 Only (Apple Silicon):**
+**macOS - ARM64 Only (Apple Silicon):**
 ```bash
 ./build_portable.sh
 ```
 
-The built app will be in `dist/GCode Generator.app`
+**Windows - Standard Build:**
+```cmd
+build_windows.bat
+```
+
+**Windows - User Space Build (No Admin):**
+```cmd
+build_windows_user_space.bat
+```
+
+**Windows - Automated Cloud Build (GitHub Actions):**
+- Push code to GitHub
+- Workflow automatically builds `.exe`
+- Download from Actions → Artifacts
+
+The built app will be:
+- macOS: `dist/GCode Generator.app`
+- Windows: `dist/GCode Generator.exe`
+
+See `BUILD_INSTRUCTIONS.md` for detailed Windows build options including VM and CI/CD methods.
 
 ## Usage
 
@@ -94,12 +114,17 @@ G1 Z3.28 F250          ; Move down to approach height at 250 mm/min
 ## File Structure
 
 ```
-gcode_generator.py              # Main application code
-gcode_generator_universal.spec  # PyInstaller spec (universal)
-gcode_generator_portable.spec   # PyInstaller spec (ARM64)
-build_universal.sh              # Build script (universal binary)
-build_portable.sh               # Build script (ARM64 only)
-BUILD_INSTRUCTIONS.md           # Detailed build documentation
+gcode_generator.py                    # Main application code
+gcode_generator_universal.spec        # PyInstaller spec (macOS universal)
+gcode_generator_portable.spec         # PyInstaller spec (macOS ARM64)
+gcode_generator_windows.spec          # PyInstaller spec (Windows)
+build_universal.sh                    # Build script (macOS universal binary)
+build_portable.sh                     # Build script (macOS ARM64 only)
+build_windows.bat                     # Build script (Windows standard)
+build_windows.ps1                     # Build script (Windows PowerShell)
+build_windows_user_space.bat          # Build script (Windows, no admin)
+.github/workflows/build-windows.yml   # GitHub Actions (automated Windows build)
+BUILD_INSTRUCTIONS.md                 # Detailed build documentation
 ```
 
 ## Version History
